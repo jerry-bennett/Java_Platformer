@@ -85,6 +85,10 @@ GDX_Platformer/
 - **[docs/adr/](docs/adr/)** - Architecture Decision Records explaining key design choices
   - `001-enemy-collision.md` - Enemy collision implementation & stomp detection
   - `002-tests-coverage.md` - Test simplification approach for failing tests
+  - *Other ADRs will be created as work progresses*
+
+- **[README.md](../README.md)** - Project overview and setup guide
+- **[agents.md](./agents.md)** - AI agents onboarding, multi-agent orchestration workflows, and code review guidelines
 
 ## Legacy Code (BlackSquare)
 
@@ -93,6 +97,23 @@ All files from the original BlackSquare Java game project have been archived in 
 - **Legacy modules**: `LEGACY/java/`, `LEGACY/fonts/`, `LEGACY/sfx/`, `LEGACY/levels/`
 - **Reference docs**: `LEGACY/docs/`
 - **Old class files**: Compiled `.class` files preserved for reference
+
+## Workflows & Automation
+
+The project uses **Claude Code workflows** for multi-agent orchestration and automated CI/CD:
+
+- **[Workflow tool](./agents.md#workflows)** - Orchestrates multiple subagents deterministically for complex tasks (e.g., code review, implementation pipelines)
+  - Run inline scripts or load saved workflow scripts
+  - Supports parallel agent execution with phases and dimensions
+  - See `agents.md` for workflow authoring patterns
+
+- **[CronCreate/CronDelete](./agents.md#workflows)** - Automated branch management
+  - Creates temporary branches for testing/experimentation
+  - Deletes abandoned branches when cleanup is needed
+
+- **CI/CD Pipeline** (`.github/workflows/ci.yml`) - Automated test execution on every push to `main` or `feat/*`, `fix/*` branches
+
+See the linked documentation above for details.
 
 ## Contributing
 
